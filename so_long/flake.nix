@@ -33,7 +33,7 @@
         so_long = prev.stdenv.mkDerivation {
           pname = "so_long";
           version = "1.0.0";
-          src = final.lib.cleanSource final.sourcePath;
+          src = ./.;
           
           buildInputs = commonDeps prev;
 
@@ -50,9 +50,6 @@
           pkgs = import nixpkgs { 
             inherit system; 
             overlays = [
-              (final: prev: {
-                sourcePath = builtins.getEnv "PWD";
-              })
               self.overlays.default
             ];
           };
