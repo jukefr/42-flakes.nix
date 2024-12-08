@@ -5,7 +5,9 @@
 ## Usage
 
 ```sh
-# Example for so_long
+# Example for ft_printf
+nix develop "git+https://codeberg.org/juke/42-flakes.nix?dir=ft_printf" --no-write-lock-file
 
-nix develop "git+https://codeberg.org/juke/42-flakes.nix?dir=so_long"
+# Example for so_long
+nix develop "git+https://codeberg.org/juke/42-flakes.nix?dir=so_long" --no-write-lock-file
 ```
