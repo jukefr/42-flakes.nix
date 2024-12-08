@@ -28,24 +28,37 @@
       ];
     in
     {
+      # Add a new overlay function that accepts sourcePath as an argument
+      overlays.default = final: prev: {
+        so_long = prev.stdenv.mkDerivation {
+          pname = "so_long";
+          version = "1.0.0";
+          src = final.lib.cleanSource final.sourcePath;
+          
+          buildInputs = commonDeps prev;
+
+          buildPhase = "make";
+          installPhase = ''
+            mkdir -p $out/bin
+            cp so_long $out/bin/
+          '';
+        };
+      };
+
       packages = forAllSystems (system:
         let
-          pkgs = import nixpkgs { inherit system; };
+          pkgs = import nixpkgs { 
+            inherit system; 
+            overlays = [
+              (final: prev: {
+                sourcePath = builtins.getEnv "PWD";
+              })
+              self.overlays.default
+            ];
+          };
         in
         {
-          default = pkgs.stdenv.mkDerivation {
-            pname = "so_long";
-            version = "1.0.0";
-            src = self;
-            
-            buildInputs = commonDeps pkgs;
-
-            buildPhase = "make";
-            installPhase = ''
-              mkdir -p $out/bin
-              cp so_long $out/bin/
-            '';
-          };
+          default = pkgs.so_long;
         }
       );
 
