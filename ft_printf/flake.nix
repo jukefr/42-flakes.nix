@@ -1,5 +1,5 @@
 {
-  description = "so_long";
+  description = "ft_printf";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs";
 
@@ -24,7 +24,7 @@
               overlays = [
                 (final: prev: {
                   so_longEnv = prev.mkShell {
-                    name = "so_long";
+                    name = "ft_printf";
                     buildInputs = with final; [
                     ];
                     shellHook = ''
