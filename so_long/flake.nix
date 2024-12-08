@@ -1,10 +1,12 @@
 {
   description = "so_long";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs";
+    so_long-src.url = "path:/foobar";
+  };
 
-  outputs =
-    { self, nixpkgs }:
+  outputs = { self, nixpkgs, so_long-src }:
     let
       supportedSystems = [
         "x86_64-linux"
@@ -28,12 +30,11 @@
       ];
     in
     {
-      # Add a new overlay function that accepts sourcePath as an argument
       overlays.default = final: prev: {
         so_long = prev.stdenv.mkDerivation {
           pname = "so_long";
           version = "1.0.0";
-          src = ./.;
+          src = so_long-src;
           
           buildInputs = commonDeps prev;
 
