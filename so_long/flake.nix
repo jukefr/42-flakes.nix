@@ -3,10 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs";
-    so_long-src.url = "path:/foobar";
   };
 
-  outputs = { self, nixpkgs, so_long-src }:
+  outputs = { self, nixpkgs }:
     let
       supportedSystems = [
         "x86_64-linux"
@@ -34,7 +33,7 @@
         so_long = prev.stdenv.mkDerivation {
           pname = "so_long";
           version = "1.0.0";
-          src = so_long-src;
+          src = builtins.getEnv "SO_LONG_SRC";
           
           buildInputs = commonDeps prev;
 
