@@ -36,7 +36,7 @@
           default = pkgs.stdenv.mkDerivation {
             pname = "so_long";
             version = "1.0.0";
-            src = ./.;
+            src = self;
             
             buildInputs = commonDeps pkgs;
 
