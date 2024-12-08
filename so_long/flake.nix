@@ -33,7 +33,20 @@
         so_long = prev.stdenv.mkDerivation {
           pname = "so_long";
           version = "1.0.0";
-          src = builtins.getEnv "SO_LONG_SRC";
+          src = let
+            sourcePath = builtins.getEnv "SO_LONG_SRC";
+          in
+            if sourcePath == ""
+            then throw "Please set SO_LONG_SRC environment variable"
+            else prev.lib.cleanSourceWith {
+              src = builtins.path { 
+                path = sourcePath;
+                name = "so_long-src";
+              };
+              filter = path: type:
+                let baseName = baseNameOf path;
+                in !(baseName == "result" || baseName == ".git");
+            };
           
           buildInputs = commonDeps prev;
 
