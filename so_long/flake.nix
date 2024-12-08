@@ -34,10 +34,10 @@
           pname = "so_long";
           version = "1.0.0";
           src = let
-            sourcePath = builtins.getEnv "SO_LONG_SRC";
+            sourcePath = builtins.getEnv "PWD";
           in
             if sourcePath == ""
-            then throw "Please set SO_LONG_SRC environment variable"
+            then throw "Error getting PWD..."
             else prev.lib.cleanSourceWith {
               src = builtins.path { 
                 path = sourcePath;
