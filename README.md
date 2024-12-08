@@ -7,5 +7,5 @@
 ```sh
 # Example for so_long
 
-nix develop codeberg:juke/42-flakes.nix?dir=so_long
+nix develop "git+https://codeberg.org/juke/42-flakes.nix?dir=so_long"
 ```
