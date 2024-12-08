@@ -19,5 +19,5 @@ nix develop "git+https://codeberg.org/juke/42-flakes.nix?dir=minitalk" --refresh
 
 # Example for so_long
 nix develop "git+https://codeberg.org/juke/42-flakes.nix?dir=so_long" --refresh --no-write-lock-file
-nix build "git+https://codeberg.org/juke/42-flakes.nix?dir=so_long" --refresh --no-write-lock-file --impure
+nix run "git+https://codeberg.org/juke/42-flakes.nix?dir=so_long" --refresh --no-write-lock-file --impure
 ```
