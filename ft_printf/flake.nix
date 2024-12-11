@@ -1,41 +1,23 @@
 {
   description = "ft_printf";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
 
-  outputs =
-    { self, nixpkgs }:
-    let
-      supportedSystems = [
-        "x86_64-linux"
-        "aarch64-linux"
-        "x86_64-darwin"
-        "aarch64-darwin"
-      ];
-
-      forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
-    in
-    {
-      devShells = forAllSystems (system: {
-        default =
-          let
-            pkgs = import nixpkgs {
-              inherit system;
-              overlays = [
-                (final: prev: {
-                  so_longEnv = prev.mkShell {
-                    name = "ft_printf";
-                    buildInputs = with final; [
-                    ];
-                    shellHook = ''
-                      exec zsh
-                    '';
-                  };
-                })
-              ];
-            };
-          in
-          pkgs.so_longEnv;
+  outputs = { self, nixpkgs, flake-utils }:
+    flake-utils.lib.eachDefaultSystem (system:
+      let
+        pkgs = import nixpkgs { inherit system; };
+      in
+      {
+        devShells.default = pkgs.mkShell {
+          name = "ft_printf";
+          buildInputs = with pkgs; [ ];
+          shellHook = ''
+            exec zsh
+          '';
+        };
       });
-    };
 }
