@@ -23,39 +23,40 @@
       let
         pkgs = import nixpkgs {
           inherit system;
-          overlays = [ self.overlays.default ];
+        };
+
+        so_long = pkgs.stdenv.mkDerivation {
+          pname = "so_long";
+          version = "1.0.0";
+          src = let
+            sourcePath = builtins.getEnv "PWD";
+          in
+            if sourcePath == ""
+            then throw "Error getting PWD..."
+            else pkgs.lib.cleanSourceWith {
+              src = builtins.path {
+                path = sourcePath;
+                name = "so_long-src";
+              };
+              filter = path: type:
+                let baseName = baseNameOf path;
+                in !(baseName == "result" || baseName == ".git");
+            };
+
+          buildInputs = commonDeps pkgs;
+          buildPhase = "make";
+          installPhase = ''
+            mkdir -p $out/bin
+            cp so_long $out/bin/
+          '';
         };
       in
       {
         overlays.default = final: prev: {
-          so_long = prev.stdenv.mkDerivation {
-            pname = "so_long";
-            version = "1.0.0";
-            src = let
-              sourcePath = builtins.getEnv "PWD";
-            in
-              if sourcePath == ""
-              then throw "Error getting PWD..."
-              else prev.lib.cleanSourceWith {
-                src = builtins.path {
-                  path = sourcePath;
-                  name = "so_long-src";
-                };
-                filter = path: type:
-                  let baseName = baseNameOf path;
-                  in !(baseName == "result" || baseName == ".git");
-              };
-
-            buildInputs = commonDeps prev;
-            buildPhase = "make";
-            installPhase = ''
-              mkdir -p $out/bin
-              cp so_long $out/bin/
-            '';
-          };
+          inherit so_long;
         };
 
-        packages.default = pkgs.so_long;
+        packages.default = so_long;
 
         devShells.default = pkgs.mkShell {
           name = "so_long";
