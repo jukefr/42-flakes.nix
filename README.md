@@ -4,6 +4,7 @@
 
 ![Nix Flakes](https://img.shields.io/badge/Nix-Flakes-5277C3?style=flat-square&logo=nixos&logoColor=white)
 ![42](https://img.shields.io/badge/42-Dev%20Shells-000000?style=flat-square&logo=42&logoColor=white)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](https://github.com/jukefr/42-flakes.nix/blob/master/LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/cmoswipe)
 
 ## Usage
